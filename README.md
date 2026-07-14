@@ -9,12 +9,6 @@ Geleneksel yoklama yöntemlerindeki zaman kaybını ve sahteciliği (arkadaş ye
 
 ---
 
-## 📸 Görsel Önizleme
-| Karşılama Ekranı | Öğretmen Paneli | Öğrenci Dashboard |
-|:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/username/repo/main/screenshots/auth.png" width="200"> | <img src="https://raw.githubusercontent.com/username/repo/main/screenshots/teacher.png" width="200"> | <img src="https://raw.githubusercontent.com/username/repo/main/screenshots/student.png" width="200"> |
-
----
 
 ## 🚀 Öne Çıkan Özellikler
 
