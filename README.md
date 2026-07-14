@@ -61,6 +61,27 @@ Geleneksel yoklama yöntemlerindeki zaman kaybını ve sahteciliği (arkadaş ye
 3.  **Öğrenci:** QR okutulur -> Token kontrolü yapılır -> Konum (GPS) doğrulanır.
 4.  **Sonuç:** Veriler Firestore'a işlenir ve grafikler anlık güncellenir.
 
+```mermaid
+flowchart TD
+    Auth["🔐 Login (Firebase Auth)"] --> Role{"User role?"}
+
+    Role -->|Admin| Adm["Define courses<br/>assign teachers"]
+    Role -->|Teacher| T1["Select course"]
+    Role -->|Student| S1["Scan QR (ML Kit + CameraX)"]
+
+    T1 --> T2["Save location (GPS)"]
+    T2 --> T3["Start 20s dynamic QR (UUID)"]
+
+    S1 --> S2{"Token valid<br/>& in geofence?"}
+    T3 -.->|token| S2
+    S2 -->|yes| Mark["Mark attendance"]
+    S2 -->|no| Reject["Reject"]
+
+    Adm --> FS[("Firestore")]
+    Mark --> FS
+    FS --> Dash["📊 Live dashboards<br/>(MPAndroidChart) · PDF/Excel reports"]
+```
+
 ---
 
 ## 🌐 Web QR Sayfası
