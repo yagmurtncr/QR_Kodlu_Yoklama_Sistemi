@@ -1,65 +1,65 @@
-# 🎓 Smart QR: Dinamik Yoklama ve Devam Takip Sistemi
+# 🎓 Smart QR: Dynamic Attendance & Tracking System
 
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-orange.svg)](https://kotlinlang.org)
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase-yellow.svg)](https://firebase.google.com)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Geleneksel yoklama yöntemlerindeki zaman kaybını ve sahteciliği (arkadaş yerine imza atma) ortadan kaldıran, **bulut tabanlı, gerçek zamanlı ve yüksek güvenlikli** bir mobil eğitim yönetim platformudur.
+A **cloud-based, real-time and high-security** mobile education-management platform that removes
+the wasted time and fraud (signing in for a friend) of traditional attendance methods.
 
 ---
 
+## 🚀 Key Features
 
-## 🚀 Öne Çıkan Özellikler
+### 🛡️ Security & Innovation
+*   **Dynamic tokenization:** the QR code is not static — it rotates every 20 seconds using a `UUID`, so photographing and sharing it is useless.
+*   **GPS geofencing:** a student can only mark attendance while within the same location as the teacher (100 m radius).
+*   **Email verification:** users who have not confirmed their email cannot sign in.
+*   **Web QR (projector support):** the teacher can project the QR code onto the classroom screen with one click.
 
-### 🛡️ Güvenlik ve İnovasyon
-*   **Dinamik Tokenizasyon:** QR kod statik değildir. `UUID` ile her 20 saniyede bir değişir. Fotoğraf çekip paylaşmak geçersizdir.
-*   **GPS Geofencing (Konum Doğrulama):** Öğrencinin yoklama verebilmesi için öğretmen ile aynı koordinatta (100m yarıçapında) olması şarttır.
-*   **E-posta Doğrulama:** Laboratuvar isterlerine uygun olarak, mail onayı yapmayan kullanıcılar sisteme giriş yapamaz.
-*   **Web QR (Projeksiyon Desteği):** Öğretmen tek tıkla QR kodu sınıfın projeksiyon ekranına yansıtabilir.
+### 📊 Reporting & Analytics
+*   **Smart dashboard:** track attendance rates live with pie and bar charts via `MPAndroidChart`.
+*   **Official PDF report:** generate a professional attendance list with one click using the `iText7` engine.
+*   **Excel (XLSX) export:** download data in a format compatible with university automation systems via `Apache POI`.
 
-### 📊 Raporlama ve Analiz
-*   **Akıllı Dashboard:** `MPAndroidChart` ile katılım oranlarını pasta ve sütun grafikleriyle anlık takip edin.
-*   **Resmi PDF Raporu:** `iText7` motoru ile tek tıkla profesyonel yoklama listesi oluşturun.
-*   **Excel (XLSX) Dışa Aktarma:** `Apache POI` entegrasyonu ile verileri üniversite otomasyon sistemlerine uyumlu formatta indirin.
-
-### 🏛️ Kurumsal Hiyerarşi
-*   **Admin:** Üniversite/Kurum tanımlama ve ders-hoca atamalarını yönetme.
-*   **Öğretmen:** Ders başlatma, dinamik QR yönetimi ve rapor alma.
-*   **Öğrenci:** Atandığı derslere katılım sağlama ve kendi istatistiklerini izleme.
+### 🏛️ Organizational Hierarchy
+*   **Admin:** define institutions and manage course–teacher assignments.
+*   **Teacher:** start a class, manage the dynamic QR, and pull reports.
+*   **Student:** attend assigned courses and track personal statistics.
 
 ---
 
-## 🛠️ Teknoloji Yığını (Tech Stack)
+## 🛠️ Tech Stack
 
-*   **Dil:** Kotlin
-*   **Mimari:** MVVM, View Binding
+*   **Language:** Kotlin
+*   **Architecture:** MVVM, View Binding
 *   **Backend:** Firebase (Auth, Firestore, Cloud Messaging)
-*   **Görüntü İşleme:** Google ML Kit (Barcode Scanning) & CameraX
-*   **Analiz:** MPAndroidChart
-*   **Raporlama:** iText7 (PDF) & Apache POI (Excel)
-*   **UI/UX:** Lottie Animations & Modern Material 3 (SaaS Style)
+*   **Vision:** Google ML Kit (Barcode Scanning) & CameraX
+*   **Analytics:** MPAndroidChart
+*   **Reporting:** iText7 (PDF) & Apache POI (Excel)
+*   **UI/UX:** Lottie animations & modern Material 3 (SaaS style)
 
 ---
 
-## 📦 Kurulum
+## 📦 Setup
 
-1.  Projeyi klonlayın:
+1.  Clone the project:
     ```bash
-    git clone https://github.com/ytunc/QR_Kodlu_Yoklama_Sistemi.git
+    git clone https://github.com/yagmurtncr/QR_Kodlu_Yoklama_Sistemi.git
     ```
-2.  `google-services.json` dosyasını Firebase Console'dan indirip `app/` klasörüne kopyalayın.
-3.  Android Studio'da projeyi açın ve **Sync Gradle** yapın.
-4.  Gerekli İzinler: Uygulama ilk açılışta **Kamera** ve **Konum** izni isteyecektir.
+2.  Download `google-services.json` from the Firebase Console and copy it into the `app/` folder.
+3.  Open the project in Android Studio and run **Sync Gradle**.
+4.  Permissions: the app requests **Camera** and **Location** permissions on first launch.
 
 ---
 
-## 📐 Sistem Akışı (Activity Diagram)
+## 📐 System Flow
 
-1.  **Giriş:** Kullanıcı rolü (Admin/Hoca/Öğrenci) otomatik tanınır.
-2.  **Öğretmen:** Ders seçilir -> Konum kaydedilir -> 20 saniyelik QR döngüsü başlar.
-3.  **Öğrenci:** QR okutulur -> Token kontrolü yapılır -> Konum (GPS) doğrulanır.
-4.  **Sonuç:** Veriler Firestore'a işlenir ve grafikler anlık güncellenir.
+1.  **Login:** the user's role (Admin / Teacher / Student) is detected automatically.
+2.  **Teacher:** select a course → save location → start a 20-second QR cycle.
+3.  **Student:** scan the QR → validate the token → verify location (GPS).
+4.  **Result:** data is written to Firestore and the charts update in real time.
 
 ```mermaid
 flowchart TD
@@ -84,14 +84,16 @@ flowchart TD
 
 ---
 
-## 🌐 Web QR Sayfası
+## 🌐 Web QR Page
 
-Öğretmen panelindeki **Bilgisayarda Göster (Web QR)** butonu artık bir Firebase Hosting adresi açar. Sayfa `Lessons/{lessonId}` dokümanını dinler ve `activeToken` değiştikçe QR kodu canlı günceller.
+The **Show on computer (Web QR)** button in the teacher panel opens a Firebase Hosting page. The
+page listens to the `Lessons/{lessonId}` document and refreshes the QR code live whenever
+`activeToken` changes.
 
 ### Deploy
 
-1. Firebase CLI kurun.
-2. Proje kökünde oturum açın ve hosting başlatın:
+1. Install the Firebase CLI.
+2. Sign in at the project root and initialize hosting:
 
 ```bash
 firebase login
@@ -99,18 +101,19 @@ firebase init hosting
 firebase deploy --only hosting
 ```
 
-3. Deploy sonrası adres şu biçimde olur:
+3. After deploy, the URL looks like:
 
 ```text
 https://qr-kodlu-yoklama-takip-sistemi.web.app/?lessonId=<LESSON_ID>
 ```
 
-`<LESSON_ID>` yerine öğretmen ekranındaki ders ID'si gelir. Öğretmen bu sayfayı bilgisayarda açtığında QR kod otomatik görünür ve 20 saniyede bir yenilenir.
+Replace `<LESSON_ID>` with the course ID shown on the teacher screen. When the teacher opens this
+page on a computer, the QR appears automatically and refreshes every 20 seconds.
 
 ---
 
-## 📧 İletişim & Geliştirici
-**Yağmur Tuncer** - [GitHub Profiliniz](https://github.com/ytunc)
+## 📧 Contact & Developer
+**Nur Yağmur Tuncer** — [GitHub](https://github.com/yagmurtncr)
 
 ---
-*Bu proje, modern eğitim teknolojilerinde güvenliği ve hızı birleştirmek amacıyla geliştirilmiştir.*
+*This project was built to combine security and speed in modern education technology.*
