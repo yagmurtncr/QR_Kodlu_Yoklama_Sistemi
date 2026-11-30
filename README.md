@@ -1,4 +1,4 @@
-# 🎓 Smart QR: Dynamic Attendance & Tracking System
+# 🎓 Smart QR: class attendance in seconds, with a QR code that cannot be shared
 
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-orange.svg)](https://kotlinlang.org)
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
@@ -7,6 +7,18 @@
 
 A **cloud-based, real-time and high-security** mobile education-management platform that removes
 the wasted time and fraud (signing in for a friend) of traditional attendance methods.
+
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+Calling names or passing a sheet around eats into lesson time, and it is easy to sign in for an absent friend. With Smart QR the teacher shows a QR code, students scan it with their phones, and attendance is done. The code changes every 20 seconds and only works within 100 m of the teacher, so a photo sent to a friend at home does not count.
+
+- **For teachers:** start a lesson in one tap, project the QR on the board, get a PDF or Excel list at the end.
+- **For students:** scan and go; see your own attendance stats at any time.
+- **For admins:** set up courses and assign teachers from the same app.
+
+![Attendance in seconds, without signing in for a friend](docs/images/how_it_works_en.svg)
 
 ---
 
@@ -61,6 +73,9 @@ the wasted time and fraud (signing in for a friend) of traditional attendance me
 3.  **Student:** scan the QR → validate the token → verify location (GPS).
 4.  **Result:** data is written to Firestore and the charts update in real time.
 
+<details>
+<summary>Detailed flow</summary>
+
 ```mermaid
 flowchart TD
     Auth["🔐 Login (Firebase Auth)"] --> Role{"User role?"}
@@ -81,6 +96,8 @@ flowchart TD
     Mark --> FS
     FS --> Dash["📊 Live dashboards<br/>(MPAndroidChart) · PDF/Excel reports"]
 ```
+
+</details>
 
 ---
 
